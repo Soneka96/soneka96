@@ -158,12 +158,11 @@ h1 {
 }
 
 .package-card {
-  display: block;
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
-  text-decoration: none;
   color: var(--text);
   transition: border-color 0.15s, transform 0.1s;
 }
@@ -171,7 +170,21 @@ h1 {
 .package-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-  text-decoration: none;
+}
+
+/* Stretches the package name link to cover the whole card */
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius);
+}
+
+/* External links sit above the stretched overlay */
+.package-links {
+  position: relative;
+  z-index: 1;
 }
 
 .package-header {
@@ -186,7 +199,10 @@ h1 {
   font-size: 1rem;
   font-weight: 500;
   color: var(--text);
+  text-decoration: none;
 }
+
+.package-name:hover { text-decoration: none; }
 
 .package-description {
   color: var(--muted);
