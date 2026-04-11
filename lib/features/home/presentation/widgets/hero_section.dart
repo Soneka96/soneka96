@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../shared/theme/color_palette.dart';
@@ -98,7 +99,14 @@ class _HeroButton extends StatelessWidget {
     if (isPrimary) {
       return ElevatedButton(
         onPressed: () => onTap(url),
-        child: Text(label),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset('assets/icon.svg', width: 26, height: 26),
+            const SizedBox(width: 10),
+            Text(label),
+          ],
+        ),
       );
     }
     return OutlinedButton(
