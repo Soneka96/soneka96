@@ -19,6 +19,14 @@ class PackageDetailLocalDataSource implements IPackageDetailLocalDataSource {
         description:
             'A personal space for side projects — built with Flutter Web and automatically deployed to Cloudflare Workers on every push to main.',
         githubUrl: 'https://github.com/Soneka96/soneka96',
+        siteUrl: 'https://soneka96.com',
+        deploySteps: [
+          'Push to main',
+          'GitHub Actions',
+          'flutter build web',
+          'wrangler deploy',
+          'soneka96.com',
+        ],
         highlights: [
           'Built entirely with Flutter Web — one codebase, runs in the browser',
           'Clean architecture with feature-first folder structure',

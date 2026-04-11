@@ -12,6 +12,8 @@ class PackageDetailModel extends PackageDetail {
     super.rules,
     super.highlights,
     super.techStack,
+    super.siteUrl,
+    super.deploySteps,
   });
 
   factory PackageDetailModel.fromEntity(PackageDetail entity) =>
@@ -25,6 +27,8 @@ class PackageDetailModel extends PackageDetail {
         rules: entity.rules.map((r) => LintRuleModel.fromEntity(r)).toList(),
         highlights: entity.highlights,
         techStack: entity.techStack,
+        siteUrl: entity.siteUrl,
+        deploySteps: entity.deploySteps,
       );
 
   PackageDetail toEntity() => PackageDetail(
@@ -37,6 +41,8 @@ class PackageDetailModel extends PackageDetail {
         rules: rules.map((r) => LintRuleModel.fromEntity(r).toEntity()).toList(),
         highlights: highlights,
         techStack: techStack,
+        siteUrl: siteUrl,
+        deploySteps: deploySteps,
       );
 }
 
