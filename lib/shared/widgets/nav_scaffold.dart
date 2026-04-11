@@ -12,7 +12,8 @@ class NavScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorPalette.bg,
-      body: Column(
+      body: SelectionArea(
+        child: Column(
         children: [
           const AppHeader(),
           Expanded(
@@ -34,6 +35,7 @@ class NavScaffold extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
