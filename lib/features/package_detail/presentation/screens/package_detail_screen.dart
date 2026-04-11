@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:soneka96/features/package_detail/domain/entities/package_detail.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../shared/navigation/app_routes.dart';
 import '../../../../shared/state/app.state.dart';
@@ -20,7 +21,7 @@ class PackageDetailScreen extends StatelessWidget {
   const PackageDetailScreen({super.key, required this.packageId});
 
   Future<void> _launch(String url) async {
-    final uri = Uri.parse(url);
+    Uri uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
@@ -58,7 +59,7 @@ class PackageDetailScreen extends StatelessWidget {
           );
         }
 
-        final detail = vm.packageDetail;
+        PackageDetail? detail = vm.packageDetail;
         if (detail == null) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 80),

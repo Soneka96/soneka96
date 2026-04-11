@@ -67,13 +67,13 @@ class RulesOverviewTable extends StatelessWidget {
           const Divider(height: 1, color: ColorPalette.border),
           // Rows
           ...rules.asMap().entries.map((entry) {
-            final isLast = entry.key == rules.length - 1;
-            final rule = entry.value;
+            bool isLast = entry.key == rules.length - 1;
+            LintRule rule = entry.value;
             return Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

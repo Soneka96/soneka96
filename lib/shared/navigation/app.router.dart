@@ -36,7 +36,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.packageDetail,
         pageBuilder: (context, state) {
-          final packageId = state.pathParameters['packageId'] ?? '';
+          String packageId = state.pathParameters['packageId'] ?? '';
           return _fadePage(
             NavScaffold(child: PackageDetailScreen(packageId: packageId)),
             state,

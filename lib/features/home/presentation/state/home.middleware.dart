@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
 import 'package:redux/redux.dart';
+import 'package:soneka96/features/home/domain/entities/package_summary.dart';
+import 'package:soneka96/shared/error/failures.dart';
 import '../../../../shared/state/app.state.dart';
 import '../../../../shared/usecase/usecase.dart';
 import '../../domain/usecases/get_packages.dart';
@@ -19,7 +22,7 @@ class HomeMiddleware extends MiddlewareClass<AppState> {
 
   Future<void> _handleLoadPackages(
       Store<AppState> store, LoadPackagesAction action) async {
-    final result = await getPackages(const NoParams());
+    Either<Failure, List<PackageSummary>> result = await getPackages(const NoParams());
     result.fold(
       (failure) => store.dispatch(
         LoadPackagesFailureAction(message: failure.message),

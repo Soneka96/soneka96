@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:soneka96/features/package_detail/data/models/package_detail_model.dart';
 import '../../../../shared/error/failures.dart';
 import '../../domain/entities/package_detail.dart';
 import '../../domain/repositories/i_package_detail_repository.dart';
@@ -13,7 +14,7 @@ class PackageDetailRepository implements IPackageDetailRepository {
   Future<Either<Failure, PackageDetail>> getPackageDetail(
       String packageId) async {
     try {
-      final model = await dataSource.getPackageDetail(packageId);
+      PackageDetailModel? model = await dataSource.getPackageDetail(packageId);
       if (model == null) {
         return const Left(NotFoundFailure());
       }

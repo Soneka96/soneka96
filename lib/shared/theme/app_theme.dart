@@ -6,7 +6,7 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData darkTheme() {
-    final base = ThemeData.dark();
+    ThemeData base = ThemeData.dark();
     return base.copyWith(
       scaffoldBackgroundColor: ColorPalette.bg,
       colorScheme: const ColorScheme.dark(

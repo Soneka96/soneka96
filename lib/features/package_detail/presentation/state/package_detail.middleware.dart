@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
 import 'package:redux/redux.dart';
+import 'package:soneka96/features/package_detail/domain/entities/package_detail.dart';
+import 'package:soneka96/shared/error/failures.dart';
 import '../../../../shared/state/app.state.dart';
 import '../../domain/usecases/get_package_detail.dart';
 import 'package_detail.actions.dart';
@@ -18,7 +21,7 @@ class PackageDetailMiddleware extends MiddlewareClass<AppState> {
 
   Future<void> _handleLoadPackageDetail(
       Store<AppState> store, LoadPackageDetailAction action) async {
-    final result = await getPackageDetail(
+    Either<Failure, PackageDetail> result = await getPackageDetail(
         GetPackageDetailParams(packageId: action.packageId));
     result.fold(
       (failure) => store.dispatch(

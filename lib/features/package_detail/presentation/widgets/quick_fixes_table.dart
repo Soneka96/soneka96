@@ -57,8 +57,8 @@ class QuickFixesTable extends StatelessWidget {
           const Divider(height: 1, color: ColorPalette.border),
           // Rows
           ...quickFixes.asMap().entries.map((entry) {
-            final isLast = entry.key == quickFixes.length - 1;
-            final qf = entry.value;
+            bool isLast = entry.key == quickFixes.length - 1;
+            QuickFix qf = entry.value;
             return Column(
               children: [
                 Padding(

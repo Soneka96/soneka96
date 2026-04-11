@@ -8,7 +8,7 @@ class AppHeader extends StatelessWidget {
   const AppHeader({super.key});
 
   Future<void> _launch(String url) async {
-    final uri = Uri.parse(url);
+    Uri uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
