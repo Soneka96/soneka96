@@ -18,8 +18,6 @@ class PackagesLocalDataSource implements IPackagesLocalDataSource {
             'This website — built with Flutter Web, clean architecture, Redux, and go_router. Automatically deployed to Cloudflare Workers via GitHub Actions on every push to main.',
         tags: ['flutter web', 'cloudflare', 'auto-deploy'],
         githubUrl: 'https://github.com/Soneka96/soneka96',
-        externalUrl: 'https://soneka96.com',
-        hasDetailPage: false,
       ),
       PackageSummaryModel(
         id: 'enforced-lints',

@@ -11,6 +11,35 @@ class PackageDetailLocalDataSource implements IPackageDetailLocalDataSource {
 
   @override
   Future<PackageDetailModel?> getPackageDetail(String packageId) async {
+    if (packageId == 'soneka96-website') {
+      return const PackageDetailModel(
+        id: 'soneka96-website',
+        name: 'soneka96.com',
+        version: 'live',
+        description:
+            'A personal space for side projects — built with Flutter Web and automatically deployed to Cloudflare Workers on every push to main.',
+        githubUrl: 'https://github.com/Soneka96/soneka96',
+        highlights: [
+          'Built entirely with Flutter Web — one codebase, runs in the browser',
+          'Clean architecture with feature-first folder structure',
+          'Redux for state management with TypedReducers and middleware',
+          'go_router for declarative URL-based navigation with fade transitions',
+          'GetIt service locator with per-feature injection containers',
+          'Fonts bundled as local assets — no CDN flash on load',
+          'Automatically deployed to Cloudflare Workers via GitHub Actions on every push to main',
+        ],
+        techStack: [
+          'Flutter Web',
+          'Redux + flutter_redux',
+          'go_router',
+          'GetIt',
+          'dartz (Either)',
+          'Cloudflare Workers',
+          'GitHub Actions',
+        ],
+      );
+    }
+
     if (packageId == 'enforced-lints') {
       return const PackageDetailModel(
         id: 'enforced-lints',

@@ -7,9 +7,11 @@ class PackageDetailModel extends PackageDetail {
     required super.name,
     required super.version,
     required super.description,
-    required super.pubDevUrl,
+    super.pubDevUrl,
     required super.githubUrl,
-    required super.rules,
+    super.rules,
+    super.highlights,
+    super.techStack,
   });
 
   factory PackageDetailModel.fromEntity(PackageDetail entity) =>
@@ -21,6 +23,8 @@ class PackageDetailModel extends PackageDetail {
         pubDevUrl: entity.pubDevUrl,
         githubUrl: entity.githubUrl,
         rules: entity.rules.map((r) => LintRuleModel.fromEntity(r)).toList(),
+        highlights: entity.highlights,
+        techStack: entity.techStack,
       );
 
   PackageDetail toEntity() => PackageDetail(
@@ -30,9 +34,9 @@ class PackageDetailModel extends PackageDetail {
         description: description,
         pubDevUrl: pubDevUrl,
         githubUrl: githubUrl,
-        rules: rules
-            .map((r) => LintRuleModel.fromEntity(r).toEntity())
-            .toList(),
+        rules: rules.map((r) => LintRuleModel.fromEntity(r).toEntity()).toList(),
+        highlights: highlights,
+        techStack: techStack,
       );
 }
 
