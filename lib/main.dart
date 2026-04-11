@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:redux/redux.dart';
 import 'injection_container.dart';
 import 'shared/navigation/app.router.dart';
@@ -7,6 +8,11 @@ import 'shared/state/app.state.dart';
 import 'shared/theme/app_theme.dart';
 
 void main() {
+  // Fonts are bundled as local assets — disable runtime fetching so
+  // google_fonts uses the bundled TTFs instead of fetching from the CDN,
+  // which eliminates the system-font flash on first render and reload.
+  GoogleFonts.config.allowRuntimeFetching = false;
+
   initInjectionContainer();
   runApp(
     StoreProvider<AppState>(
