@@ -6,8 +6,9 @@ class PackageSummary extends Equatable {
   final String version;
   final String description;
   final List<String> tags;
-  final String pubDevUrl;
+  final String? pubDevUrl;
   final String githubUrl;
+  final bool hasDetailPage;
 
   const PackageSummary({
     required this.id,
@@ -15,10 +16,11 @@ class PackageSummary extends Equatable {
     required this.version,
     required this.description,
     required this.tags,
-    required this.pubDevUrl,
+    this.pubDevUrl,
     required this.githubUrl,
+    this.hasDetailPage = true,
   });
 
   @override
-  List<Object?> get props => [id, name, version, description, tags, pubDevUrl, githubUrl];
+  List<Object?> get props => [id, name, version, description, tags, pubDevUrl, githubUrl, hasDetailPage];
 }

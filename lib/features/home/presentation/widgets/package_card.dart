@@ -32,11 +32,13 @@ class _PackageCardState extends State<PackageCard> {
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      cursor: SystemMouseCursors.click,
+      cursor: widget.package.hasDetailPage
+          ? SystemMouseCursors.click
+          : MouseCursor.defer,
       child: GestureDetector(
-        onTap: () => context.go(
-          AppRoutes.packageDetailPath(widget.package.id),
-        ),
+        onTap: widget.package.hasDetailPage
+            ? () => context.go(AppRoutes.packageDetailPath(widget.package.id))
+            : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.all(20),
@@ -76,7 +78,9 @@ class _PackageCardState extends State<PackageCard> {
                   const SizedBox(width: 8),
                   BadgeWidget(
                     text: widget.package.version,
-                    variant: BadgeVariant.stable,
+                    variant: widget.package.version == 'live'
+                        ? BadgeVariant.beta
+                        : BadgeVariant.stable,
                   ),
                 ],
               ),
@@ -103,12 +107,14 @@ class _PackageCardState extends State<PackageCard> {
               // Links row
               Row(
                 children: [
-                  _ExternalLink(
-                    label: 'pub.dev ↗',
-                    url: widget.package.pubDevUrl,
-                    onTap: _launch,
-                  ),
-                  const SizedBox(width: 16),
+                  if (widget.package.pubDevUrl != null) ...[
+                    _ExternalLink(
+                      label: 'pub.dev ↗',
+                      url: widget.package.pubDevUrl!,
+                      onTap: _launch,
+                    ),
+                    const SizedBox(width: 16),
+                  ],
                   _ExternalLink(
                     label: 'GitHub ↗',
                     url: widget.package.githubUrl,

@@ -7,8 +7,9 @@ class PackageSummaryModel extends PackageSummary {
     required super.version,
     required super.description,
     required super.tags,
-    required super.pubDevUrl,
+    super.pubDevUrl,
     required super.githubUrl,
+    super.hasDetailPage,
   });
 
   factory PackageSummaryModel.fromEntity(PackageSummary entity) {
@@ -20,6 +21,7 @@ class PackageSummaryModel extends PackageSummary {
       tags: entity.tags,
       pubDevUrl: entity.pubDevUrl,
       githubUrl: entity.githubUrl,
+      hasDetailPage: entity.hasDetailPage,
     );
   }
 
@@ -31,5 +33,6 @@ class PackageSummaryModel extends PackageSummary {
         tags: tags,
         pubDevUrl: pubDevUrl,
         githubUrl: githubUrl,
+        hasDetailPage: hasDetailPage,
       );
 }

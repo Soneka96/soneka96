@@ -23,7 +23,7 @@ class HeroSection extends StatelessWidget {
         children: [
           // Eyebrow
           Text(
-            'Open-source tooling',
+            'soneka96.com',
             style: GoogleFonts.inter(
               color: ColorPalette.accent,
               fontSize: 13,
@@ -34,7 +34,7 @@ class HeroSection extends StatelessWidget {
           const SizedBox(height: 16),
           // H1
           Text(
-            'Dart & Flutter\ndeveloper tools',
+            'Small projects,\nbuilt with care',
             style: GoogleFonts.inter(
               color: ColorPalette.text,
               fontSize: 48,
@@ -47,7 +47,7 @@ class HeroSection extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Text(
-              'Building analyzer plugins and lint rules to help teams write cleaner, more consistent Dart and Flutter code.',
+              'A personal space for side projects — Dart packages, Flutter apps, and whatever else I feel like building.',
               style: GoogleFonts.inter(
                 color: ColorPalette.muted,
                 fontSize: 17,
