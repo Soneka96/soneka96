@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:redux/redux.dart';
 import 'injection_container.dart';
+import 'l10n/app_localizations.dart';
 import 'shared/navigation/app.router.dart';
 import 'shared/state/app.state.dart';
 import 'shared/theme/app_theme.dart';
@@ -32,6 +34,13 @@ class Soneka96App extends StatelessWidget {
       theme: AppTheme.darkTheme(),
       routerConfig: AppRouter.goRouter,
       debugShowCheckedModeBanner: false,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../../../../shared/theme/color_palette.dart';
 
 class HeroSection extends StatelessWidget {
@@ -16,6 +17,7 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 72),
       child: Column(
@@ -23,7 +25,7 @@ class HeroSection extends StatelessWidget {
         children: [
           // Eyebrow
           Text(
-            'soneka96.com',
+            l10n.heroEyebrow,
             style: GoogleFonts.inter(
               color: ColorPalette.accent,
               fontSize: 13,
@@ -34,7 +36,7 @@ class HeroSection extends StatelessWidget {
           const SizedBox(height: 16),
           // H1
           Text(
-            'Small projects,\nbuilt with care',
+            l10n.heroTitle,
             style: GoogleFonts.inter(
               color: ColorPalette.text,
               fontSize: 48,
@@ -47,7 +49,7 @@ class HeroSection extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Text(
-              'A personal space for side projects — Dart packages, Flutter apps, and whatever else I feel like building.',
+              l10n.heroSubtitle,
               style: GoogleFonts.inter(
                 color: ColorPalette.muted,
                 fontSize: 17,
@@ -62,13 +64,13 @@ class HeroSection extends StatelessWidget {
             runSpacing: 12,
             children: [
               _HeroButton(
-                label: 'Soneka96',
+                label: l10n.heroButtonGitHub,
                 url: 'https://github.com/Soneka96',
                 isPrimary: true,
                 onTap: _launch,
               ),
               _HeroButton(
-                label: 'View packages',
+                label: l10n.heroButtonViewPackages,
                 url: 'https://pub.dev/publishers/soneka96.com/packages',
                 isPrimary: false,
                 onTap: _launch,

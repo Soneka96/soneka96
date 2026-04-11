@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../../../../shared/theme/color_palette.dart';
 import '../../../../shared/widgets/badge_widget.dart';
 import '../../domain/entities/lint_rule.dart';
@@ -11,6 +12,7 @@ class RulesOverviewTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: ColorPalette.border),
@@ -34,7 +36,7 @@ class RulesOverviewTable extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: Text(
-                    'Rule',
+                    l10n.tableColumnRule,
                     style: GoogleFonts.jetBrainsMono(
                       color: ColorPalette.muted,
                       fontSize: 12,
@@ -45,7 +47,7 @@ class RulesOverviewTable extends StatelessWidget {
                 Expanded(
                   flex: 4,
                   child: Text(
-                    'Description',
+                    l10n.tableColumnDescription,
                     style: GoogleFonts.jetBrainsMono(
                       color: ColorPalette.muted,
                       fontSize: 12,
@@ -54,7 +56,7 @@ class RulesOverviewTable extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Status',
+                  l10n.tableColumnStatus,
                   style: GoogleFonts.jetBrainsMono(
                     color: ColorPalette.muted,
                     fontSize: 12,
@@ -98,8 +100,8 @@ class RulesOverviewTable extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const BadgeWidget(
-                        text: 'available',
+                      BadgeWidget(
+                        text: l10n.statusAvailable,
                         variant: BadgeVariant.stable,
                       ),
                     ],

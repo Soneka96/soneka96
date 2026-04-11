@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../../../../shared/theme/color_palette.dart';
 import '../../domain/entities/quick_fix.dart';
 
@@ -10,6 +11,7 @@ class QuickFixesTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: ColorPalette.border),
@@ -20,8 +22,7 @@ class QuickFixesTable extends StatelessWidget {
         children: [
           // Header
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: const BoxDecoration(
               color: ColorPalette.bgCode,
               borderRadius: BorderRadius.only(
@@ -33,7 +34,7 @@ class QuickFixesTable extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Violation',
+                    l10n.tableColumnViolation,
                     style: GoogleFonts.jetBrainsMono(
                       color: ColorPalette.muted,
                       fontSize: 12,
@@ -43,7 +44,7 @@ class QuickFixesTable extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    'Fix applied',
+                    l10n.tableColumnFixApplied,
                     style: GoogleFonts.jetBrainsMono(
                       color: ColorPalette.muted,
                       fontSize: 12,
@@ -62,8 +63,8 @@ class QuickFixesTable extends StatelessWidget {
             return Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

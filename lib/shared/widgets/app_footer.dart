@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../theme/color_palette.dart';
 
 class AppFooter extends StatelessWidget {
@@ -14,6 +15,7 @@ class AppFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Container(
       color: ColorPalette.bg,
       padding: const EdgeInsets.symmetric(vertical: 32),
@@ -30,9 +32,9 @@ class AppFooter extends StatelessWidget {
                   alignment: WrapAlignment.center,
                   spacing: 8,
                   children: [
-                    const Text(
-                      'Built by ',
-                      style: TextStyle(color: ColorPalette.muted, fontSize: 14),
+                    Text(
+                      l10n.footerBuiltBy,
+                      style: const TextStyle(color: ColorPalette.muted, fontSize: 14),
                     ),
                     _FooterLink(
                       label: 'Soneka96',

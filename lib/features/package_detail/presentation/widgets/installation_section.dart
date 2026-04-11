@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../../../../shared/theme/color_palette.dart';
 import '../../../../shared/widgets/code_block.dart';
 
@@ -7,36 +8,37 @@ class InstallationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    AppLocalizations l10n = AppLocalizations.of(context)!;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionHeading(title: 'Installation'),
-        SizedBox(height: 20),
+        _SectionHeading(title: l10n.sectionInstallation),
+        const SizedBox(height: 20),
         // Step 1
-        _StepLabel(step: '1', label: 'Add to pubspec.yaml'),
-        SizedBox(height: 10),
-        CodeBlock(
+        _StepLabel(step: '1', label: l10n.installStep1),
+        const SizedBox(height: 10),
+        const CodeBlock(
           code: 'dev_dependencies:\n  enforced_lints: ^0.1.1',
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         // Step 2
-        _StepLabel(step: '2', label: 'Enable in analysis_options.yaml'),
-        SizedBox(height: 10),
-        CodeBlock(
+        _StepLabel(step: '2', label: l10n.installStep2),
+        const SizedBox(height: 10),
+        const CodeBlock(
           code: 'analyzer:\n  plugins:\n    - enforced_lints',
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         // Step 3
-        _StepLabel(step: '3', label: 'Install and restart IDE'),
-        SizedBox(height: 10),
-        CodeBlock(
+        _StepLabel(step: '3', label: l10n.installStep3),
+        const SizedBox(height: 10),
+        const CodeBlock(
           code: 'dart pub get',
           showCopy: true,
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Text(
-          'Then restart your IDE or analysis server to activate the plugin.',
-          style: TextStyle(color: ColorPalette.muted, fontSize: 13, height: 1.5),
+          l10n.installStep3Note,
+          style: const TextStyle(color: ColorPalette.muted, fontSize: 13, height: 1.5),
         ),
       ],
     );

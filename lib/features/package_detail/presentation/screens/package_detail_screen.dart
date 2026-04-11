@@ -3,6 +3,7 @@ import 'package:flutter_redux/flutter_redux.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:soneka96/features/package_detail/domain/entities/package_detail.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../shared/navigation/app_routes.dart';
 import '../../../../shared/state/app.state.dart';
@@ -34,6 +35,7 @@ class PackageDetailScreen extends StatelessWidget {
       onInit: (store) =>
           store.dispatch(LoadPackageDetailAction(packageId: packageId)),
       builder: (context, vm) {
+        AppLocalizations l10n = AppLocalizations.of(context)!;
         if (vm.isLoading) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 120),
@@ -54,11 +56,11 @@ class PackageDetailScreen extends StatelessWidget {
         }
         PackageDetail? detail = vm.packageDetail;
         if (detail == null) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 80),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 80),
             child: Center(
-              child: Text('Not found.',
-                  style: TextStyle(color: ColorPalette.muted)),
+              child: Text(l10n.errorNotFound,
+                  style: const TextStyle(color: ColorPalette.muted)),
             ),
           );
         }
@@ -79,6 +81,7 @@ class _DetailBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -87,8 +90,8 @@ class _DetailBody extends StatelessWidget {
         // ── Back link ─────────────────────────────────────────────────────────
         InkWell(
           onTap: () => context.go(AppRoutes.home),
-          child: const Text('← All projects',
-              style: TextStyle(color: ColorPalette.accent, fontSize: 14)),
+          child: Text(l10n.backAllProjects,
+              style: const TextStyle(color: ColorPalette.accent, fontSize: 14)),
         ),
         const SizedBox(height: 28),
 
@@ -131,11 +134,11 @@ class _DetailBody extends StatelessWidget {
             if (detail.pubDevUrl != null)
               ElevatedButton(
                 onPressed: () => onLaunch(detail.pubDevUrl!),
-                child: const Text('View on pub.dev'),
+                child: Text(l10n.buttonViewOnPubDev),
               ),
             OutlinedButton(
               onPressed: () => onLaunch(detail.githubUrl),
-              child: const Text('GitHub'),
+              child: Text(l10n.buttonGitHub),
             ),
           ],
         ),
@@ -151,7 +154,7 @@ class _DetailBody extends StatelessWidget {
 
         // ── Highlights (projects) ─────────────────────────────────────────────
         if (detail.highlights.isNotEmpty) ...[
-          const _SectionTitle('Highlights'),
+          _SectionTitle(l10n.sectionHighlights),
           const SizedBox(height: 16),
           ...detail.highlights.map((h) => _HighlightCard(text: h)),
           const SizedBox(height: 48),
@@ -159,7 +162,7 @@ class _DetailBody extends StatelessWidget {
 
         // ── Tech stack (projects) ─────────────────────────────────────────────
         if (detail.techStack.isNotEmpty) ...[
-          const _SectionTitle('Tech stack'),
+          _SectionTitle(l10n.sectionTechStack),
           const SizedBox(height: 16),
           Wrap(
             spacing: 10,
@@ -173,7 +176,7 @@ class _DetailBody extends StatelessWidget {
 
         // ── Deployment pipeline (projects) ────────────────────────────────────
         if (detail.deploySteps.isNotEmpty) ...[
-          const _SectionTitle('Deployment pipeline'),
+          _SectionTitle(l10n.sectionDeploymentPipeline),
           const SizedBox(height: 20),
           _DeployPipeline(steps: detail.deploySteps),
           const SizedBox(height: 48),
@@ -184,16 +187,16 @@ class _DetailBody extends StatelessWidget {
           const InstallationSection(),
           const SizedBox(height: 48),
 
-          const _SectionTitle('Rules'),
+          _SectionTitle(l10n.sectionRules),
           const SizedBox(height: 16),
           RulesOverviewTable(rules: detail.rules),
           const SizedBox(height: 48),
 
-          const _SectionTitle('Configuring rules'),
+          _SectionTitle(l10n.sectionConfiguringRules),
           const SizedBox(height: 12),
-          const Text(
-            'You can disable individual rules in your analysis_options.yaml:',
-            style: TextStyle(
+          Text(
+            l10n.configuringRulesDescription,
+            style: const TextStyle(
                 color: ColorPalette.muted, fontSize: 14, height: 1.6),
           ),
           const SizedBox(height: 12),
@@ -203,7 +206,7 @@ class _DetailBody extends StatelessWidget {
           ),
           const SizedBox(height: 48),
 
-          const _SectionTitle('Rule details'),
+          _SectionTitle(l10n.sectionRuleDetails),
           const SizedBox(height: 24),
           ...detail.rules.map(
             (rule) => Padding(
@@ -252,6 +255,7 @@ class _LiveAtCardState extends State<_LiveAtCard> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -281,9 +285,9 @@ class _LiveAtCardState extends State<_LiveAtCard> {
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                'Live at',
-                style: TextStyle(color: ColorPalette.muted, fontSize: 13),
+              Text(
+                l10n.liveAt,
+                style: const TextStyle(color: ColorPalette.muted, fontSize: 13),
               ),
               const SizedBox(width: 8),
               Text(
@@ -316,24 +320,39 @@ class _HighlightCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: ColorPalette.bgCard,
           borderRadius: BorderRadius.circular(8),
-          border: const Border(
-            left: BorderSide(color: ColorPalette.accent, width: 3),
-            top: BorderSide(color: ColorPalette.border),
-            right: BorderSide(color: ColorPalette.border),
-            bottom: BorderSide(color: ColorPalette.border),
-          ),
+          border: Border.all(color: ColorPalette.border),
         ),
-        child: Text(
-          text,
-          style: const TextStyle(
-            color: ColorPalette.text,
-            fontSize: 14,
-            height: 1.5,
-          ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // left accent bar
+            Container(
+              width: 3,
+              decoration: const BoxDecoration(
+                color: ColorPalette.accent,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(8),
+                  bottomLeft: Radius.circular(8),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Text(
+                  text,
+                  style: const TextStyle(
+                    color: ColorPalette.text,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

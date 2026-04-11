@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../../../../shared/theme/color_palette.dart';
 import '../../domain/entities/package_summary.dart';
 import 'package_card.dart';
@@ -10,12 +11,13 @@ class PackagesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Packages',
-          style: TextStyle(
+        Text(
+          l10n.sectionPackages,
+          style: const TextStyle(
             color: ColorPalette.text,
             fontSize: 22,
             fontWeight: FontWeight.bold,

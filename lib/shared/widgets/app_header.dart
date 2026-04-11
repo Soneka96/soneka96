@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:soneka96/l10n/app_localizations.dart';
 import '../theme/color_palette.dart';
 
 class AppHeader extends StatelessWidget {
@@ -16,6 +17,7 @@ class AppHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations l10n = AppLocalizations.of(context)!;
     return Container(
       height: 56,
       color: ColorPalette.bg.withValues(alpha: 0.92),
@@ -48,13 +50,13 @@ class AppHeader extends StatelessWidget {
                 const Spacer(),
                 // Nav links
                 _NavLink(
-                  label: 'GitHub',
+                  label: l10n.navGitHub,
                   url: 'https://github.com/Soneka96',
                   onTap: _launch,
                 ),
                 const SizedBox(width: 24),
                 _NavLink(
-                  label: 'pub.dev',
+                  label: l10n.navPubDev,
                   url:
                       'https://pub.dev/publishers/soneka96.com/packages',
                   onTap: _launch,
