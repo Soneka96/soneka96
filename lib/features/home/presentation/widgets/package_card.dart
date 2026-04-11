@@ -32,13 +32,11 @@ class _PackageCardState extends State<PackageCard> {
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      cursor: widget.package.hasDetailPage
-          ? SystemMouseCursors.click
-          : MouseCursor.defer,
+      cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: widget.package.hasDetailPage
             ? () => context.go(AppRoutes.packageDetailPath(widget.package.id))
-            : null,
+            : () => _launch(widget.package.externalUrl ?? widget.package.githubUrl),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.all(20),

@@ -9,6 +9,7 @@ class PackageSummaryModel extends PackageSummary {
     required super.tags,
     super.pubDevUrl,
     required super.githubUrl,
+    super.externalUrl,
     super.hasDetailPage,
   });
 
@@ -21,6 +22,7 @@ class PackageSummaryModel extends PackageSummary {
       tags: entity.tags,
       pubDevUrl: entity.pubDevUrl,
       githubUrl: entity.githubUrl,
+      externalUrl: entity.externalUrl,
       hasDetailPage: entity.hasDetailPage,
     );
   }
@@ -33,6 +35,7 @@ class PackageSummaryModel extends PackageSummary {
         tags: tags,
         pubDevUrl: pubDevUrl,
         githubUrl: githubUrl,
+        externalUrl: externalUrl,
         hasDetailPage: hasDetailPage,
       );
 }
