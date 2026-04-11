@@ -7,34 +7,34 @@ class InstallationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionHeading(title: 'Installation'),
-        const SizedBox(height: 20),
+        _SectionHeading(title: 'Installation'),
+        SizedBox(height: 20),
         // Step 1
-        const _StepLabel(step: '1', label: 'Add to pubspec.yaml'),
-        const SizedBox(height: 10),
-        const CodeBlock(
+        _StepLabel(step: '1', label: 'Add to pubspec.yaml'),
+        SizedBox(height: 10),
+        CodeBlock(
           code: 'dev_dependencies:\n  enforced_lints: ^0.1.1',
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
         // Step 2
-        const _StepLabel(step: '2', label: 'Enable in analysis_options.yaml'),
-        const SizedBox(height: 10),
-        const CodeBlock(
+        _StepLabel(step: '2', label: 'Enable in analysis_options.yaml'),
+        SizedBox(height: 10),
+        CodeBlock(
           code: 'analyzer:\n  plugins:\n    - enforced_lints',
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
         // Step 3
-        const _StepLabel(step: '3', label: 'Install and restart IDE'),
-        const SizedBox(height: 10),
-        const CodeBlock(
+        _StepLabel(step: '3', label: 'Install and restart IDE'),
+        SizedBox(height: 10),
+        CodeBlock(
           code: 'dart pub get',
           showCopy: true,
         ),
-        const SizedBox(height: 8),
-        const Text(
+        SizedBox(height: 8),
+        Text(
           'Then restart your IDE or analysis server to activate the plugin.',
           style: TextStyle(color: ColorPalette.muted, fontSize: 13, height: 1.5),
         ),
