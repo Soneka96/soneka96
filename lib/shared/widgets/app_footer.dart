@@ -35,8 +35,8 @@ class AppFooter extends StatelessWidget {
                       style: TextStyle(color: ColorPalette.muted, fontSize: 14),
                     ),
                     _FooterLink(
-                      label: 'Izanagii9',
-                      url: 'https://github.com/Izanagii9',
+                      label: 'Soneka96',
+                      url: 'https://github.com/Soneka96',
                       onTap: _launch,
                     ),
                     const Text(
@@ -55,7 +55,7 @@ class AppFooter extends StatelessWidget {
                     ),
                     _FooterLink(
                       label: 'GitHub',
-                      url: 'https://github.com/Izanagii9',
+                      url: 'https://github.com/Soneka96',
                       onTap: _launch,
                     ),
                   ],

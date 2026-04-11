@@ -49,7 +49,7 @@ class AppHeader extends StatelessWidget {
                 // Nav links
                 _NavLink(
                   label: 'GitHub',
-                  url: 'https://github.com/Izanagii9',
+                  url: 'https://github.com/Soneka96',
                   onTap: _launch,
                 ),
                 const SizedBox(width: 24),

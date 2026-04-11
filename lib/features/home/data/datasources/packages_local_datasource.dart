@@ -18,7 +18,7 @@ class PackagesLocalDataSource implements IPackagesLocalDataSource {
             'Configurable Dart/Flutter lint rules enforced via the analyzer plugin API. Reports violations directly in your IDE with quick-fixes.',
         tags: ['analyzer plugin', 'linting', 'dart'],
         pubDevUrl: 'https://pub.dev/packages/enforced_lints',
-        githubUrl: 'https://github.com/Izanagii9/enforced_lints',
+        githubUrl: 'https://github.com/Soneka96/enforced_lints',
       ),
     ];
   }

@@ -19,7 +19,7 @@ class PackageDetailLocalDataSource implements IPackageDetailLocalDataSource {
         description:
             'Configurable Dart/Flutter lint rules enforced via the analyzer plugin API. Violations appear directly in your IDE as you type, with quick-fixes available.',
         pubDevUrl: 'https://pub.dev/packages/enforced_lints',
-        githubUrl: 'https://github.com/Izanagii9/enforced_lints',
+        githubUrl: 'https://github.com/Soneka96/enforced_lints',
         rules: [
           LintRuleModel(
             name: 'no_final_local_variable',

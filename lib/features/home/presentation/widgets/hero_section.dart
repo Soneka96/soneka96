@@ -61,8 +61,8 @@ class HeroSection extends StatelessWidget {
             runSpacing: 12,
             children: [
               _HeroButton(
-                label: 'Izanagii9',
-                url: 'https://github.com/Izanagii9',
+                label: 'Soneka96',
+                url: 'https://github.com/Soneka96',
                 isPrimary: true,
                 onTap: _launch,
               ),
