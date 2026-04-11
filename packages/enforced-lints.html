@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="enforced_lints — Configurable Dart/Flutter lint rules via the analyzer plugin API" />
+    <title>enforced_lints · Soneka96</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="../index.html">soneka96</a>
+        <div class="nav-links">
+          <a href="https://github.com/Izanagii9" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://pub.dev/publishers/soneka96.com/packages" target="_blank" rel="noopener">pub.dev</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="package-hero">
+        <a class="back-link" href="../index.html">← All packages</a>
+        <div class="package-title-row">
+          <h1>enforced_lints</h1>
+          <span class="badge badge-stable">0.1.1</span>
+        </div>
+        <p class="subtitle">
+          Configurable Dart/Flutter lint rules enforced via the analyzer plugin API.
+          Violations appear directly in your IDE as you type, with quick-fixes available.
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="https://pub.dev/packages/enforced_lints" target="_blank" rel="noopener">View on pub.dev</a>
+          <a class="btn btn-secondary" href="https://github.com/Izanagii9/enforced_lints" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+
+      <section class="docs">
+        <div class="docs-content">
+
+          <h2>Installation</h2>
+          <p>Add to your <code>pubspec.yaml</code>:</p>
+          <pre><code>dev_dependencies:
+  enforced_lints: ^0.1.1</code></pre>
+
+          <p>Enable in <code>analysis_options.yaml</code>:</p>
+          <pre><code>analyzer:
+  plugins:
+    - enforced_lints</code></pre>
+
+          <p>Run <code>dart pub get</code> then restart your IDE or trigger <em>Dart: Restart Analysis Server</em>.</p>
+
+          <h2>Rules</h2>
+          <div class="rules-table">
+            <div class="rule-row rule-row-header">
+              <span>Rule</span>
+              <span>Description</span>
+              <span>Status</span>
+            </div>
+            <div class="rule-row">
+              <a href="#no_final_local_variable"><code>no_final_local_variable</code></a>
+              <span>Local variables must use explicit, non-final types. Bans <code>final</code> and <code>var</code>.</span>
+              <span class="badge badge-stable">available</span>
+            </div>
+          </div>
+
+          <h2>Configuring rules</h2>
+          <p>All rules are enabled by default. Disable any rule by setting it to <code>false</code>:</p>
+          <pre><code>enforced_lints:
+  rules:
+    no_final_local_variable: false</code></pre>
+          <p>Changes to <code>analysis_options.yaml</code> are picked up automatically — no IDE restart required.</p>
+
+          <h2 id="no_final_local_variable">no_final_local_variable</h2>
+          <p>Local variables must be declared with an explicit, non-final type. Both <code>final</code> and <code>var</code> are prohibited.</p>
+
+          <h3>Bad</h3>
+          <pre><code>void process() {
+  final int count = 0;       // ❌ final not allowed
+  var name = 'Alice';        // ❌ var not allowed
+  final items = &lt;String&gt;[]; // ❌ final + implicit type
+}</code></pre>
+
+          <h3>Good</h3>
+          <pre><code>void process() {
+  int count = 0;             // ✅
+  String name = 'Alice';     // ✅
+  List&lt;String&gt; items = [];   // ✅
+}</code></pre>
+
+          <h3>Quick fixes</h3>
+          <div class="rules-table">
+            <div class="rule-row rule-row-header">
+              <span>Violation</span>
+              <span>Fix applied</span>
+            </div>
+            <div class="rule-row">
+              <code>final int x = 5</code>
+              <span>Removes <code>final</code> → <code>int x = 5</code></span>
+            </div>
+            <div class="rule-row">
+              <code>var x = 5</code>
+              <span>Replaces <code>var</code> with inferred type → <code>int x = 5</code></span>
+            </div>
+            <div class="rule-row">
+              <code>var x</code>
+              <span>No fix — type resolves to <code>dynamic</code></span>
+            </div>
+          </div>
+
+          <h3>Disable this rule</h3>
+          <pre><code>enforced_lints:
+  rules:
+    no_final_local_variable: false</code></pre>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/Izanagii9" target="_blank" rel="noopener">Izanagii9</a>
+        · <a href="https://pub.dev/publishers/soneka96.com/packages" target="_blank" rel="noopener">pub.dev</a>
+        · <a href="https://github.com/Izanagii9/enforced_lints" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>
