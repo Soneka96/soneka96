@@ -1,4 +1,8 @@
-![Hey, I'm Sonny — Software developer based in Portugal](assets/banner.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Hey, I'm Sonny — Software developer based in Portugal" src="assets/banner-dark.svg">
+</picture>
 
 I enjoy building software, figuring out how things work and finding better ways to build them.
 
