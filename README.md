@@ -1,3 +1,5 @@
+![Soneka — Software development · Architecture · Developer tooling](assets/banner.svg)
+
 # Hi, I'm Soneka 👋
 
 I'm a software developer focused on cross-platform applications, software architecture and developer tooling. I primarily work with Flutter, Dart and C#/.NET, and also build reusable foundations for web applications.
