@@ -1,24 +1,27 @@
 # Hi, I'm Soneka 👋
 
-Software developer focused on maintainable applications, software architecture and digital products.
+I'm a software developer focused on cross-platform applications, software architecture and developer tooling. I primarily work with Flutter, Dart and C#/.NET, and also build reusable foundations for web applications.
 
-I work primarily with Flutter, Dart and C#/.NET, with an interest in full-stack development, reusable tooling and developer experience.
+## Selected public projects
 
-## Development ecosystem
+<table>
+<tr><td width="90"><a href="https://github.com/Soneka96/taskflare"><img src="https://raw.githubusercontent.com/Soneka96/taskflare/HEAD/lib/assets/icon.png" width="72" alt="Taskflare icon" /></a></td><td><strong><a href="https://github.com/Soneka96/taskflare">Taskflare</a></strong><br/>Dart CLI for running development commands, parsing structured test results and delivering native Windows notifications.</td></tr>
+<tr><td colspan="2"><strong><a href="https://github.com/Soneka96/flutter-clean-architecture-starter">Flutter Clean Architecture Starter</a></strong><br/>Desktop application foundation with layered architecture, Redux, SQLite caching, offline fallback, native window management and automated tests.</td></tr>
+<tr><td colspan="2"><strong><a href="https://github.com/Soneka96/enforced_lints">enforced_lints</a></strong><br/>Configurable Dart analyzer plugin with IDE diagnostics and automated quick fixes.</td></tr>
+<tr><td colspan="2"><strong><a href="https://github.com/Soneka96/soneka-libraries">Soneka Libraries</a></strong><br/>Experimental TypeScript and React packages for localization, diagnostics, semantic theming and reusable UI components.</td></tr>
+</table>
 
-| Organisation | Focus |
-| --- | --- |
-| [Soneka Software](https://github.com/SonekaSoftware) | Independent software engineering and product development |
-| [SonekaCraft](https://github.com/SonekaCraft) | Minecraft mods, modpacks and tooling |
-| [SonekaScrolls](https://github.com/SonekaScrolls) | Skyrim mods and tooling |
+## Engineering focus
+
+- Clear architectural boundaries and explicit dependencies.
+- Reusable foundations, tooling and consistent engineering conventions.
+- Reliable application behavior through automated testing and thoughtful error handling.
+- Cross-platform experiences with attention to performance and usability.
 
 ## Technologies
 
-`Flutter` · `Dart` · `C#` · `.NET` · `TypeScript` · `C++`
+**Primary:** Flutter · Dart · C# · .NET
 
-## Engineering interests
+**Also working with:** TypeScript · React · C++ · SQLite · PostgreSQL · Docker
 
-- Clean, maintainable software architecture
-- Reusable components and developer tooling
-- Performance and thoughtful user experiences
-- Building practical products from idea to implementation
+[Explore my public repositories](https://github.com/Soneka96?tab=repositories)
